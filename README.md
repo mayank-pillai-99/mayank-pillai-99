@@ -3,11 +3,11 @@
 </a>
 
 <p align="center">
-  <a href="https://mayank-pillai.vercel.app"><b>Portfolio</b></a> ·
-  <a href="https://www.linkedin.com/in/mayank-pillai-56798a30b/"><b>LinkedIn</b></a> ·
-  <a href="mailto:mayankpillai99@gmail.com"><b>Email</b></a> ·
-  <a href="https://leetcode.com/u/nkZEqqcSwd/"><b>LeetCode</b></a> ·
-  <a href="https://mayank-pillai.vercel.app/Resume.pdf"><b>Resume</b></a>
+  <a href="https://mayank-pillai.vercel.app"><img src="./assets/link-portfolio.svg" height="52" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/mayank-pillai-56798a30b/"><img src="./assets/link-linkedin.svg" height="52" alt="LinkedIn" /></a>
+  <a href="mailto:mayankpillai99@gmail.com"><img src="./assets/link-email.svg" height="52" alt="Email" /></a>
+  <a href="https://leetcode.com/u/nkZEqqcSwd/"><img src="./assets/link-leetcode.svg" height="52" alt="LeetCode" /></a>
+  <a href="https://mayank-pillai.vercel.app/Resume.pdf"><img src="./assets/link-resume.svg" height="52" alt="Resume" /></a>
 </p>
 
 <img src="./assets/divider.svg" width="100%" alt="" />

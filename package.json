@@ -6,7 +6,8 @@
     "header": "node scripts/build-header.mjs",
     "cards": "node scripts/build-cards.mjs",
     "stack": "node scripts/build-stack.mjs",
-    "sections": "node scripts/build-sections.mjs"
+    "sections": "node scripts/build-sections.mjs",
+    "links": "node scripts/build-links.mjs"
   },
   "devDependencies": {
     "opentype.js": "^1.3.4",
