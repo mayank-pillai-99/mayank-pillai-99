@@ -81,7 +81,7 @@ export const PROJECTS = [
     name: "Manga SFX Reader",
     kicker: "AI · COMPUTER VISION",
     date: "DEC 2026",
-    color: C.cyan,
+    color: C.forge,
     image: "manga-sfx.webp",
     fit: "cover",
     // The sample page is free to reuse if its title and author are shown.
