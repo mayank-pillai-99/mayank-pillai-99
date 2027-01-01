@@ -51,21 +51,6 @@ async function fetchUser() {
 
 // ---------- numbers ----------
 
-function streaks(days) {
-  // Today may have no contributions yet; it shouldn't break the current streak.
-  let longest = 0;
-  let run = 0;
-  for (const d of days) {
-    run = d.contributionCount > 0 ? run + 1 : 0;
-    longest = Math.max(longest, run);
-  }
-  let current = 0;
-  let i = days.length - 1;
-  if (i >= 0 && days[i].contributionCount === 0) i--;
-  for (; i >= 0 && days[i].contributionCount > 0; i--) current++;
-  return { current, longest };
-}
-
 // Notebook outputs (images, logs) inflate byte counts, so they would swamp real code.
 const IGNORED_LANGS = new Set(["Jupyter Notebook"]);
 
@@ -121,7 +106,7 @@ ${body}
 
 // ---------- cards ----------
 
-function statsCard(u, s) {
+function statsCard(u) {
   const cc = u.contributionsCollection;
   const days = cc.contributionCalendar.weeks.flatMap((wk) => wk.contributionDays);
   const activeDays = days.filter((d) => d.contributionCount > 0).length;
@@ -130,18 +115,17 @@ function statsCard(u, s) {
   const h = 250;
   const big = [
     { v: fmt(cc.contributionCalendar.totalContributions), l: "CONTRIBUTIONS", note: "LAST 12 MONTHS" },
-    { v: `${s.current}`, l: "CURRENT STREAK", note: `LONGEST ${s.longest} DAYS` },
+    { v: fmt(activeDays), l: "ACTIVE DAYS", note: "LAST 12 MONTHS" },
   ];
   const small = [
     { v: fmt(cc.totalCommitContributions), l: "COMMITS" },
-    { v: fmt(activeDays), l: "ACTIVE DAYS" },
     { v: fmt(u.repositories.totalCount), l: "PUBLIC REPOS" },
     { v: fmt(bestWeek), l: "BEST WEEK" },
   ];
   const bigCells = big
     .map(
       (b, i) => `<g transform="translate(${32 + i * 260} 104)"><g class="in" style="animation-delay:${0.1 + i * 0.1}s">
-    <text font-family="${SANS}" font-size="46" font-weight="800" fill="${i === 0 ? C.forge : C.ink}">${esc(b.v)}${i === 1 ? `<tspan font-size="18" fill="${C.dim}" dx="6">DAYS</tspan>` : ""}</text>
+    <text font-family="${SANS}" font-size="46" font-weight="800" fill="${i === 0 ? C.forge : C.ink}">${esc(b.v)}</text>
     <text y="24" font-family="${MONO}" font-size="12" letter-spacing="2.4" fill="${C.ink}">${b.l}</text>
     <text y="42" font-family="${MONO}" font-size="11" letter-spacing="2" fill="${C.dim}">${esc(b.note)}</text>
   </g></g>`
@@ -149,7 +133,7 @@ function statsCard(u, s) {
     .join("\n");
   const smallCells = small
     .map(
-      (c, i) => `<g transform="translate(${32 + i * 128} 206)"><g class="in" style="animation-delay:${0.3 + i * 0.07}s">
+      (c, i) => `<g transform="translate(${32 + i * 180} 206)"><g class="in" style="animation-delay:${0.3 + i * 0.07}s">
     <text font-family="${SANS}" font-size="24" font-weight="700" fill="${C.ink}">${esc(c.v)}</text>
     <text y="20" font-family="${MONO}" font-size="10.5" letter-spacing="1.8" fill="${C.dim}">${c.l}</text>
   </g></g>`
@@ -241,14 +225,12 @@ ${months.join("")}`;
 // ---------- main ----------
 
 const user = await fetchUser();
-const days = user.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
-const s = streaks(days);
 const langs = topLanguages(user.repositories.nodes);
 
 mkdirSync("assets", { recursive: true });
-writeFileSync("assets/stats.svg", statsCard(user, s));
+writeFileSync("assets/stats.svg", statsCard(user));
 writeFileSync("assets/langs.svg", langsCard(langs));
 writeFileSync("assets/year.svg", yearCard(user.contributionsCollection.contributionCalendar.weeks, user.contributionsCollection.contributionCalendar.totalContributions));
 console.log(
-  `wrote stats/langs/year · ${user.contributionsCollection.contributionCalendar.totalContributions} contributions · streak ${s.current}/${s.longest} · ${langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", ")}`
+  `wrote stats/langs/year · ${user.contributionsCollection.contributionCalendar.totalContributions} contributions · ${langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", ")}`
 );

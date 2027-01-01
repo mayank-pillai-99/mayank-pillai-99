@@ -77,15 +77,17 @@ export const PROJECTS = [
     live: false,
   },
   {
-    slug: "bookconnect",
-    name: "BookConnect",
-    kicker: "FULL-STACK",
-    date: "OCT 2025",
+    slug: "manga-sfx",
+    name: "Manga SFX Reader",
+    kicker: "AI · COMPUTER VISION",
+    date: "DEC 2026",
     color: C.cyan,
-    image: "bookconnect.webp",
+    image: "manga-sfx.webp",
     fit: "cover",
-    impact: "Real-time social network for readers with instant messaging and a discovery feed.",
-    stack: ["MongoDB", "Express", "React", "Node.js", "Socket.io"],
+    // The sample page is free to reuse if its title and author are shown.
+    credit: "ART: GIVE MY REGARDS TO BLACK JACK, SHUHO SATO",
+    impact: "Reads hand-drawn manga sound effects. My fine-tuned reader adds 3.6 points end to end on volumes its base model never saw.",
+    stack: ["Python", "PyTorch", "manga-ocr", "ONNX Runtime", "Next.js"],
     live: true,
   },
 ];
@@ -231,6 +233,16 @@ function cardHeight(p) {
   return THUMB.y + THUMB.h + 30 + 44 + l.impact.length * 19 + 12 + l.rows * 28 + 66;
 }
 
+/** Small image credit in the thumbnail's bottom-right corner. */
+function creditStrip(text) {
+  const size = 8.5;
+  const w = text.length * (size * MONO_W + 0.4) + 12;
+  const x = THUMB.x + THUMB.w - w;
+  const y = THUMB.y + THUMB.h - 18;
+  return `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="16" fill="${C.arena}" fill-opacity=".88"/>
+  <text x="${(x + 6).toFixed(1)}" y="${y + 11}" font-family="${MONO}" font-size="${size}" letter-spacing=".4" fill="${C.ink}">${esc(text)}</text>`;
+}
+
 function card(font, p, index, H) {
   const l = cardLayout(p);
   const img = readFileSync(`assets/src/${p.image}`).toString("base64");
@@ -240,7 +252,7 @@ function card(font, p, index, H) {
   parts.push(`<g class="in">
   <rect x="${THUMB.x}" y="${THUMB.y}" width="${THUMB.w}" height="${THUMB.h}" fill="${p.fit === "contain" ? "#ffffff" : C.panel2}"/>
   <image clip-path="url(#thumb)" x="${THUMB.x + (p.fit === "contain" ? 8 : 0)}" y="${THUMB.y + (p.fit === "contain" ? 8 : 0)}" width="${THUMB.w - (p.fit === "contain" ? 16 : 0)}" height="${THUMB.h - (p.fit === "contain" ? 16 : 0)}" preserveAspectRatio="${p.fit === "contain" ? "xMidYMid meet" : "xMidYMin slice"}" href="data:image/webp;base64,${img}" xlink:href="data:image/webp;base64,${img}"/>
-  <rect x="${THUMB.x}" y="${THUMB.y + THUMB.h - 2}" width="${THUMB.w}" height="2" fill="${p.color}"/>
+  <rect x="${THUMB.x}" y="${THUMB.y + THUMB.h - 2}" width="${THUMB.w}" height="2" fill="${p.color}"/>${p.credit ? creditStrip(p.credit) : ""}
 </g>`);
 
   let y = THUMB.y + THUMB.h + 30;

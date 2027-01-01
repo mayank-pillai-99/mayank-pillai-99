@@ -28,7 +28,7 @@
 </p>
 <p>
   <a href="https://github.com/mayank-pillai-99/Intent-Driven-Spatial-Search-Engine"><img src="./assets/project-spatial.svg" width="49%" alt="Intent-Driven Spatial Search" /></a>
-  <a href="https://book-connect-frontend.vercel.app"><img src="./assets/project-bookconnect.svg" width="49%" alt="BookConnect" /></a>
+  <a href="https://manga-sfx-reader.vercel.app"><img src="./assets/project-manga-sfx.svg" width="49%" alt="Manga SFX Reader" /></a>
 </p>
 
 <img src="./assets/divider.svg" width="100%" alt="" />
